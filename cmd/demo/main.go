@@ -9,7 +9,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/blazar/blazarapp"
 	"github.com/go-app-blazar/router"
 	"github.com/joho/godotenv"
@@ -115,8 +114,7 @@ func main() {
 		router.Route{
 			Path: "/",
 			Component: func() app.Composer {
-				return blazar.MainLayout().
-					HeadlineText("Ballroom BPM")
+				return &demo.Layout{}
 			},
 			Children: []router.Route{
 				{

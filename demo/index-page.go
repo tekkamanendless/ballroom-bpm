@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/go-app-blazar/blazar/blazar"
+	"github.com/go-app-blazar/blazar/htmlelement"
 	"github.com/go-app-blazar/blazar/htmlevent"
 	"github.com/go-app-blazar/tabler-font"
 	"github.com/maxence-charriere/go-app/v11/pkg/app"
@@ -75,12 +76,10 @@ func (c *IndexPage) Render() app.UI {
 				Class("bpm-container").
 				TabIndex(0).
 				OnClick(htmlevent.WrapMouseEvent(func(ctx app.Context, e htmlevent.MouseEvent) {
-					container := e.Target.Call("closest", ".bpm-container")
-					//slog.InfoContext(ctx.Context, "IndexPage: OnClick", "container classList", container.Get("className").String())
+					container := e.Target.(htmlelement.Element).Closest(".bpm-container")
 
-					button := container.Call("querySelector", ".tap-button")
-					//slog.InfoContext(ctx.Context, "IndexPage: OnClick", "button classList", container.Get("className").String())
-					button.Call("focus")
+					button := container.QuerySelector(".tap-button").(htmlelement.HTMLElement)
+					button.Focus()
 
 					e.PreventDefault()
 				})).
