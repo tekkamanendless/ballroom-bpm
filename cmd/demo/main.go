@@ -110,22 +110,7 @@ func main() {
 		}
 	}
 
-	router.Register(ctx,
-		router.Route{
-			Path: "/",
-			Component: func() app.Composer {
-				return &demo.Layout{}
-			},
-			Children: []router.Route{
-				{
-					Path: "/",
-					Component: func() app.Composer {
-						return &demo.IndexPage{}
-					},
-				},
-			},
-		},
-	)
+	router.Register(ctx, demo.Routes()...)
 
 	blazarApp := blazarapp.NewApp(blazarapp.Config{
 		Name:        "Ballroom BPM",
